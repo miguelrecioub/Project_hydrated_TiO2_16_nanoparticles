@@ -1,0 +1,30 @@
+#!/bin/bash -l
+#SBATCH --account=alexeyak
+#SBATCH --partition=valhalla
+#SBATCH --qos=valhalla
+#SBATCH --clusters=faculty
+#SBATCH --time=72:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=64000
+#SBATCH --job-name=step3_NACs
+#SBATCH --output=step3_%j.out
+#SBATCH --error=step3_%j.err
+
+echo "SLURM_JOBID="$SLURM_JOBID
+echo "SLURM_JOB_NODELIST="$SLURM_JOB_NODELIST
+echo "SLURM_CPUS_PER_TASK="$SLURM_CPUS_PER_TASK
+echo "working directory="$SLURM_SUBMIT_DIR
+lscpu
+
+module use /projects/academic/cyberwksp21/Modules
+module load jupyter
+
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+export MKL_NUM_THREADS=$SLURM_CPUS_PER_TASK
+export OPENBLAS_NUM_THREADS=$SLURM_CPUS_PER_TASK
+export NUMEXPR_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+python step3_NACs.py
+

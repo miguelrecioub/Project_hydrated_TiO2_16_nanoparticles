@@ -1,0 +1,31 @@
+#!/bin/bash -l
+##SBATCH --account=alexeyak
+#SBATCH --partition=valhalla  --qos=valhalla
+#SBATCH --clusters=faculty
+##SBATCH --partition=scavenger  --qos=scavenger
+#SBATCH --time=24:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=4
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=32000
+###SBATCH --mail-user=mreciopo@buffalo.edu
+echo "SLURM_JOBID="$SLURM_JOBID
+echo "SLURM_JOB_NODELIST="$SLURM_JOB_NODELIST
+echo "SLURM_NNODES="$SLURM_NNODES
+echo "SLURMTMPDIR="$SLURMTMPDIR
+echo "working directory="$SLURM_SUBMIT_DIR
+
+load vmd
+module use /projects/academic/cyberwksp21/MODULES
+module purge
+module load libra/devel3 # load the devel version for alignment
+
+# For slurm environments
+
+export OMP_NUM_THREADS=4
+export I_MPI_PMI_LIBRARY=/usr/lib64/libpmi.so
+module load cp2k/v25/local
+
+
+python NAMD_MSDM.py
+

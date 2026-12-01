@@ -1,0 +1,161 @@
+&GLOBAL
+   PRINT_LEVEL  MEDIUM
+   PROJECT_NAME 1600
+   RUN_TYPE  ENERGY
+&END GLOBAL
+&FORCE_EVAL
+  METHOD  QS
+  &PROPERTIES
+    &TDDFPT
+       NSTATES     10             # number of excited states
+       MAX_ITER    200           # maximum number of Davidson iterations
+       CONVERGENCE [eV] 1.0e-5   # convergence on maximum energy change between iterations
+       NLUMO 100
+       &MGRID
+          NGRIDS 6
+          CUTOFF 100
+       &END
+
+       !RESTART     .TRUE.
+       !WFN_RESTART_FILE_NAME RESTART.tdwfn
+
+    &END TDDFPT
+  &END PROPERTIES
+  &DFT
+    UKS .FALSE.
+    BASIS_SET_FILE_NAME BASIS_MOLOPT
+    BASIS_SET_FILE_NAME BASIS_SET
+    BASIS_SET_FILE_NAME BASIS_ADMM
+    BASIS_SET_FILE_NAME BASIS_ADMM_MOLOPT
+    BASIS_SET_FILE_NAME BASIS_MOLOPT_UZH
+    POTENTIAL_FILE_NAME POTENTIAL_UZH 
+    WFN_RESTART_FILE_NAME TiO2_16_guesPBE-RESTART.wfn
+    &MGRID
+      NGRIDS 6
+      CUTOFF 300
+      REL_CUTOFF 50
+    &END MGRID
+    &QS
+      METHOD GPW
+      EPS_DEFAULT 1.000E-18
+      MIN_PAIR_LIST_RADIUS -1
+    &END QS
+    &POISSON
+      PERIODIC NONE
+      PSOLVER MT
+    &END
+    &SCF
+      &DIAGONALIZATION ON
+      &END DIAGONALIZATION
+      &MIXING
+        ALPHA 0.3
+        METHOD BROYDEN_MIXING
+        NBROYDEN 8
+      &END MIXING
+      EPS_SCF 1.0E-6
+      SCF_GUESS RESTART
+      MAX_SCF  500
+      ADDED_MOS 120
+    &END SCF
+    &XC
+      2ND_DERIV_ANALYTICAL .FALSE.
+      &XC_FUNCTIONAL 
+        &HYB_GGA_XC_CAM_B3LYP
+          _AC 0.81
+          _ALPHA 0.65
+          _BETA -0.46
+          _OMEGA 0.33
+        &END HYB_GGA_XC_CAM_B3LYP
+      &END XC_FUNCTIONAL
+      &HF
+        &INTERACTION_POTENTIAL
+          POTENTIAL_TYPE MIX_CL_TRUNC
+          CUTOFF_RADIUS 5.0
+          OMEGA 0.33
+          SCALE_COULOMB 0.19
+          SCALE_LONGRANGE 0.46
+          T_C_G_DATA t_c_g.dat
+        &END
+        &SCREENING
+          EPS_SCHWARZ 1.0E-12
+        &END
+        FRACTION 1.0
+      &END
+      ! In CP2K versions lower than v7, this part is required for TDDFT calculations
+      &XC_GRID
+        XC_DERIV SPLINE2_SMOOTH
+      &END XC_GRID
+      &VDW_POTENTIAL
+         POTENTIAL_TYPE PAIR_POTENTIAL
+         &PAIR_POTENTIAL
+            PARAMETER_FILE_NAME dftd3.dat
+            TYPE DFTD3
+            REFERENCE_FUNCTIONAL PBE
+            R_CUTOFF [angstrom] 15.0
+         &END
+      &END VDW_POTENTIAL
+    &END XC
+&AUXILIARY_DENSITY_MATRIX_METHOD
+  ! recommended, i.e. use a smaller basis for HFX
+  ! each kind will need an AUX_FIT_BASIS_SET.
+  METHOD BASIS_PROJECTION
+  ! recommended, this method is stable and allows for MD. 
+  ! can be expensive for large systems
+  ADMM_PURIFICATION_METHOD NONE  ! MO_DIAG
+&END
+    &PRINT
+      &MULLIKEN OFF
+      &END
+      &HIRSHFELD OFF
+      &END
+      &PDOS
+        APPEND T
+        COMPONENTS T
+        FILENAME tio2
+      &END
+      &MO ON
+        FILENAME tio2
+        EIGENVECTORS F
+        EIGENVALUES F
+        NDIGITS 8
+      &END
+      &MO_MOLDEN ON
+        FILENAME
+        NDIGITS 8
+        GTO_KIND SPHERICAL
+      &END
+    &END PRINT
+  &END DFT
+  &SUBSYS
+
+    &CELL
+      A         25.000000000         0.0000000000        0.0000000000
+      B         0.0000000000         25.000000000        0.0000000000
+      C         0.0000000000         0.0000000000       25.000000000
+      PERIODIC  NONE
+    &END CELL
+
+    &TOPOLOGY
+      COORD_FILE_NAME TiO2_unit_cell.xyz
+      COORD_FILE_FORMAT XYZ
+      &CENTER_COORDINATES T
+      &END
+      ! Only in case you use cif file
+      !&GENERATE
+      !  REORDER T
+      !&END
+    &END
+
+    &KIND  Ti
+      BASIS_SET DZVP-MOLOPT-PBE0-GTH-q12 
+      BASIS_SET AUX_FIT cFIT10
+      POTENTIAL GTH-PBE0-q12 
+    &END KIND
+    &KIND  O
+      BASIS_SET DZVP-MOLOPT-PBE0-GTH-q6
+      BASIS_SET AUX_FIT cFIT3
+      POTENTIAL GTH-PBE0-q6
+    &END KIND
+  &END SUBSYS
+ &END FORCE_EVAL
+
