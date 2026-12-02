@@ -1,4 +1,4 @@
-\# \*\*Project\_hydrated\_TiO2\_16\_nanoclusters\*\*
+# **Project_hydrated_TiO2_16_nanoparticles**
 
 
 This project investigates the nonadiabatic excited-state dynamics of hydrated $(TiO\_2)\_{16}(H\_2O)\_m$ nanoparticles, with hydration levels $m = 0, 2, 4, 6, 8$, at \*\*100 K\*\* and \*\*300 K\*\*.
