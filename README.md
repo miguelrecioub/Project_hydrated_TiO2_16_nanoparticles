@@ -1,11 +1,11 @@
 # **Project_hydrated_TiO2_16_nanoparticles**
 
 
-This project investigates the nonadiabatic excited-state dynamics of hydrated $(TiO\_2)\_{16}(H\_2O)\_m$ nanoparticles, with hydration levels $m = 0, 2, 4, 6, 8$, at \*\*100 K\*\* and \*\*300 K\*\*.
+This project investigates the nonadiabatic excited-state dynamics of hydrated $(TiO\_2)\_{16}(H\_2O)\_m$ nanoparticles, with hydration levels $m = 0, 2, 4, 6, 8$, at **100 K** and **300 K**.
 
 
 
-The electronic-structure calculations are performed using \*\*PBE+U\*\* and \*\*CAM-B3LYP\*\*, while the nonadiabatic molecular dynamics simulations are carried out using the \*\*Libra\*\* package. Nuclear trajectories are generated with \*\*GULP\*\*, and the electronic-structure calculations are performed with \*\*CP2K\*\* interfaced with Libra.
+The electronic-structure calculations are performed using **PBE+U** and **CAM-B3LYP**, while the nonadiabatic molecular dynamics simulations are carried out using the **Libra** package. Nuclear trajectories are generated with \*\*GULP\*\*, and the electronic-structure calculations are performed with **CP2K** interfaced with Libra.
 
 
 
@@ -83,5 +83,5 @@ The Step 2 molecular orbital data are used to construct the nonadiabatic couplin
 
 
 
-For additional information on the electronic-structure and nonadiabatic dynamics workflow, we recommend consulting the corresponding \*\*Libra documentation and tutorials\*\*.
+For additional information on the electronic-structure and nonadiabatic dynamics workflow, we recommend consulting the corresponding **Libra documentation and tutorials**.
 
